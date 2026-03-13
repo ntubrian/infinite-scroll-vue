@@ -68,7 +68,6 @@ const compactNumber = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 1,
 })
 
-const fullNumber = new Intl.NumberFormat('en-US')
 const relativeTimeFormatter = new Intl.RelativeTimeFormat('en-US', {
   numeric: 'auto',
 })
@@ -158,7 +157,6 @@ const renderRangeStart = computed(() =>
 )
 const renderedItems = computed(() => visibleEnd.value - visibleStart.value)
 const totalHeight = computed(() => totalRows.value * rowHeight.value)
-const cachedPageCount = computed(() => pageCache.value.size)
 const cachedRowCount = computed(() =>
   Array.from(pageCache.value.values()).reduce((sum, pageItems) => {
     return sum + pageItems.length
@@ -213,13 +211,6 @@ const showFeedPlaceholder = computed(() => {
   }
 
   return cachedRowCount.value === 0 && totalRows.value === 0
-})
-const heroLede = computed(() => {
-  if (!hasConfiguredUsername.value) {
-    return 'Set VITE_GITHUB_USERNAME in .env.local to replace the placeholder feed with your public GitHub repositories while keeping the list virtualized.'
-  }
-
-  return `This feed streams ${githubUsername}'s public GitHub repositories through a page cache. Only nearby pages stay in memory, and only the cards inside the viewport plus a small overscan buffer are mounted at once.`
 })
 const sourceLabel = computed(() => {
   return (sourceProfile.value?.login ?? githubUsername) || 'GitHub'
@@ -397,9 +388,9 @@ function buildRepoBadge(repo: GitHubRepo) {
     return 'Private'
   }
 
-  if (repo.fork) {
-    return 'Fork'
-  }
+  // if (repo.fork) {
+  //   return 'Fork'
+  // }
 
   return `${formatCompact(repo.forks_count)} forks`
 }
@@ -657,10 +648,6 @@ function formatCompact(value: number) {
   return compactNumber.format(value)
 }
 
-function formatFull(value: number) {
-  return fullNumber.format(value)
-}
-
 watchEffect(() => {
   if (
     !hasConfiguredUsername.value ||
@@ -712,221 +699,150 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="app-shell">
-    <section class="hero-panel">
-      <div class="hero-copy">
-        <p class="eyebrow">Vue 3 + TypeScript + GitHub REST API</p>
-        <h1>Infinite scroll with a virtual list.</h1>
-        <p class="lede">{{ heroLede }}</p>
-      </div>
-
-      <dl class="metric-strip">
-        <div class="metric-card">
-          <dt>Cached rows</dt>
-          <dd>{{ formatFull(cachedRowCount) }}</dd>
-          <p>kept in memory right now</p>
+    <section class="feed-panel">
+      <header class="feed-header">
+        <div>
+          <p class="panel-kicker">Repository activity</p>
+          <h2>Virtualized stream</h2>
         </div>
-        <div class="metric-card">
-          <dt>Mounted now</dt>
-          <dd>{{ renderedItems }}</dd>
-          <p>current DOM nodes in the render window</p>
+
+        <div class="status-pill" :class="{ busy: isLoading, error: !!errorMessage }">
+          <span class="status-dot"></span>
+          {{ statusLabel }}
         </div>
-        <div class="metric-card">
-          <dt>Cached pages</dt>
-          <dd>{{ cachedPageCount }}</dd>
-          <p>page windows currently resident</p>
+      </header>
+
+      <div
+        ref="viewportEl"
+        class="feed-viewport"
+        :class="cardMode"
+        role="feed"
+        tabindex="0"
+        aria-label="Virtualized repository activity stream"
+        :aria-busy="isLoading"
+        :style="{
+          '--card-height': `${cardHeight}px`,
+        }"
+        @scroll="handleScroll"
+      >
+        <div v-if="showFeedPlaceholder" class="feed-placeholder">
+          <p class="panel-kicker">GitHub sync</p>
+          <h3>{{ placeholderTitle }}</h3>
+          <p>{{ placeholderMessage }}</p>
+          <code v-if="!hasConfiguredUsername">VITE_GITHUB_USERNAME=your-github-handle</code>
+          <button
+            v-if="hasConfiguredUsername && errorMessage"
+            class="ghost-button"
+            type="button"
+            @click="retrySync"
+          >
+            Retry GitHub sync
+          </button>
         </div>
-        <div class="metric-card">
-          <dt>Overscan buffer</dt>
-          <dd>{{ OVERSCAN }}</dd>
-          <p>rows above and below the viewport</p>
-        </div>
-      </dl>
-    </section>
 
-    <section class="workspace">
-      <aside class="inspector-panel">
-        <p class="panel-kicker">Implementation notes</p>
-        <h2>How this stays smooth</h2>
-        <ul class="rule-list">
-          <li>
-            Fixed-height rows keep the virtual math cheap and predictable while
-            the viewport scrolls.
-          </li>
-          <li>
-            The render window is derived from <code>scrollTop</code>,
-            <code>clientHeight</code>, and a small overscan margin.
-          </li>
-          <li>
-            GitHub repo pages are cached near the viewport, while distant pages
-            are evicted and fetched again on demand.
-          </li>
-        </ul>
+        <div v-else class="feed-spacer" :style="{ height: `${totalHeight}px` }">
+          <article
+            v-for="row in virtualRows"
+            :key="row.key"
+            class="feed-card"
+            :class="{ loading: !row.item }"
+            :style="{
+              transform: `translateY(${row.offsetTop}px)`,
+              '--card-accent': row.accent,
+            }"
+            :aria-posinset="row.position"
+            :aria-setsize="totalRows"
+          >
+            <template v-if="row.item">
+              <header class="card-head">
+                <div>
+                  <p class="repo-owner">{{ row.item.owner }}</p>
+                  <h3 class="repo-name">
+                    <a
+                      class="repo-link"
+                      :href="row.item.url"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {{ row.item.name }}
+                    </a>
+                  </h3>
+                </div>
 
-        <div class="tech-grid">
-          <div>
-            <span>Row height</span>
-            <strong>{{ rowHeight }}px</strong>
-          </div>
-          <div>
-            <span>Range</span>
-            <strong>{{ renderRangeStart }}-{{ visibleEnd }}</strong>
-          </div>
-          <div>
-            <span>Status</span>
-            <strong>{{ statusLabel }}</strong>
-          </div>
-          <div>
-            <span>Source</span>
-            <strong>{{ sourceLabel }}</strong>
-          </div>
-        </div>
-      </aside>
+                <span class="trend-pill">{{ row.item.badgeLabel }}</span>
+              </header>
 
-      <section class="feed-panel">
-        <header class="feed-header">
-          <div>
-            <p class="panel-kicker">Repository activity</p>
-            <h2>Virtualized stream</h2>
-          </div>
+              <p class="repo-summary">{{ row.item.summary }}</p>
 
-          <div class="status-pill" :class="{ busy: isLoading, error: !!errorMessage }">
-            <span class="status-dot"></span>
-            {{ statusLabel }}
-          </div>
-        </header>
+              <footer class="card-footer">
+                <div class="repo-meta">
+                  <span class="meta-pill">
+                    <span
+                      class="meta-dot"
+                      :style="{ backgroundColor: row.item.accent }"
+                    ></span>
+                    {{ row.item.language }}
+                  </span>
+                  <span class="meta-pill">{{ formatCompact(row.item.stars) }} stars</span>
+                  <span class="meta-pill">{{ row.item.updatedLabel }}</span>
+                </div>
 
-        <div
-          ref="viewportEl"
-          class="feed-viewport"
-          :class="cardMode"
-          role="feed"
-          tabindex="0"
-          aria-label="Virtualized repository activity stream"
-          :aria-busy="isLoading"
-          :style="{
-            '--card-height': `${cardHeight}px`,
-          }"
-          @scroll="handleScroll"
-        >
-          <div v-if="showFeedPlaceholder" class="feed-placeholder">
-            <p class="panel-kicker">GitHub sync</p>
-            <h3>{{ placeholderTitle }}</h3>
-            <p>{{ placeholderMessage }}</p>
-            <code v-if="!hasConfiguredUsername">VITE_GITHUB_USERNAME=your-github-handle</code>
-            <button
-              v-if="hasConfiguredUsername && errorMessage"
-              class="ghost-button"
-              type="button"
-              @click="retrySync"
-            >
-              Retry GitHub sync
-            </button>
-          </div>
+                <ul class="repo-tags">
+                  <li v-for="tag in row.item.tags" :key="tag">{{ tag }}</li>
+                </ul>
+              </footer>
+            </template>
 
-          <div v-else class="feed-spacer" :style="{ height: `${totalHeight}px` }">
-            <article
-              v-for="row in virtualRows"
-              :key="row.key"
-              class="feed-card"
-              :class="{ loading: !row.item }"
-              :style="{
-                transform: `translateY(${row.offsetTop}px)`,
-                '--card-accent': row.accent,
-              }"
-              :aria-posinset="row.position"
-              :aria-setsize="totalRows"
-            >
-              <template v-if="row.item">
-                <header class="card-head">
-                  <div>
-                    <p class="repo-owner">{{ row.item.owner }}</p>
-                    <h3 class="repo-name">
-                      <a
-                        class="repo-link"
-                        :href="row.item.url"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {{ row.item.name }}
-                      </a>
-                    </h3>
+            <template v-else>
+              <div class="skeleton-layout" aria-hidden="true">
+                <div class="skeleton-header">
+                  <div class="skeleton-stack">
+                    <span class="skeleton-bar owner"></span>
+                    <span class="skeleton-bar title"></span>
                   </div>
+                  <span class="skeleton-pill badge"></span>
+                </div>
 
-                  <span class="trend-pill">{{ row.item.badgeLabel }}</span>
-                </header>
+                <div class="skeleton-copy">
+                  <span class="skeleton-bar summary"></span>
+                  <span class="skeleton-bar summary short"></span>
+                </div>
 
-                <p class="repo-summary">{{ row.item.summary }}</p>
-
-                <footer class="card-footer">
-                  <div class="repo-meta">
-                    <span class="meta-pill">
-                      <span
-                        class="meta-dot"
-                        :style="{ backgroundColor: row.item.accent }"
-                      ></span>
-                      {{ row.item.language }}
-                    </span>
-                    <span class="meta-pill">{{ formatCompact(row.item.stars) }} stars</span>
-                    <span class="meta-pill">{{ row.item.updatedLabel }}</span>
+                <div class="skeleton-footer">
+                  <div class="skeleton-row">
+                    <span class="skeleton-pill medium"></span>
+                    <span class="skeleton-pill medium"></span>
+                    <span class="skeleton-pill wide"></span>
                   </div>
-
-                  <ul class="repo-tags">
-                    <li v-for="tag in row.item.tags" :key="tag">{{ tag }}</li>
-                  </ul>
-                </footer>
-              </template>
-
-              <template v-else>
-                <div class="skeleton-layout" aria-hidden="true">
-                  <div class="skeleton-header">
-                    <div class="skeleton-stack">
-                      <span class="skeleton-bar owner"></span>
-                      <span class="skeleton-bar title"></span>
-                    </div>
-                    <span class="skeleton-pill badge"></span>
-                  </div>
-
-                  <div class="skeleton-copy">
-                    <span class="skeleton-bar summary"></span>
-                    <span class="skeleton-bar summary short"></span>
-                  </div>
-
-                  <div class="skeleton-footer">
-                    <div class="skeleton-row">
-                      <span class="skeleton-pill medium"></span>
-                      <span class="skeleton-pill medium"></span>
-                      <span class="skeleton-pill wide"></span>
-                    </div>
-                    <div class="skeleton-row">
-                      <span class="skeleton-pill medium"></span>
-                      <span class="skeleton-pill small"></span>
-                      <span class="skeleton-pill wide"></span>
-                    </div>
+                  <div class="skeleton-row">
+                    <span class="skeleton-pill medium"></span>
+                    <span class="skeleton-pill small"></span>
+                    <span class="skeleton-pill wide"></span>
                   </div>
                 </div>
-              </template>
-            </article>
-          </div>
+              </div>
+            </template>
+          </article>
         </div>
+      </div>
 
-        <footer class="feed-footer">
-          <span>
-            Rendering {{ renderedItems }} cards from rows
-            {{ renderRangeStart }} through {{ visibleEnd }}.
-          </span>
-          <div class="feed-footer-actions">
-            <span>{{ footerMessage }}</span>
-            <button
-              v-if="errorMessage && hasConfiguredUsername"
-              class="ghost-button"
-              type="button"
-              @click="retrySync"
-            >
-              Retry GitHub sync
-            </button>
-          </div>
-        </footer>
-      </section>
+      <footer class="feed-footer">
+        <span>
+          Rendering {{ renderedItems }} cards from rows
+          {{ renderRangeStart }} through {{ visibleEnd }}.
+        </span>
+        <div class="feed-footer-actions">
+          <span>{{ footerMessage }}</span>
+          <button
+            v-if="errorMessage && hasConfiguredUsername"
+            class="ghost-button"
+            type="button"
+            @click="retrySync"
+          >
+            Retry GitHub sync
+          </button>
+        </div>
+      </footer>
     </section>
   </main>
 </template>
