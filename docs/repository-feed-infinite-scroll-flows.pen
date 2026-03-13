@@ -276,7 +276,7 @@
                                   "id": "drxL8",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+6%",
+                                  "content": "320 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -619,7 +619,7 @@
                                   "id": "Oboqg",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+9%",
+                                  "content": "210 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -962,7 +962,7 @@
                                   "id": "HDemn",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+12%",
+                                  "content": "460 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -1305,7 +1305,7 @@
                                   "id": "NPyI8",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+15%",
+                                  "content": "280 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -1564,7 +1564,7 @@
                   "id": "luSKn",
                   "name": "Footer Right",
                   "fill": "#97B1C2",
-                  "content": "Scroll deeper to fetch more rows.",
+                  "content": "Scroll deeper to fetch and cache more repo pages.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 17,
                   "fontWeight": "medium"
@@ -1698,7 +1698,7 @@
                   "id": "s0jUk",
                   "name": "statusText",
                   "fill": "#B9E8FF",
-                  "content": "Fetching next page",
+                  "content": "Hydrating page cache",
                   "fontFamily": "Avenir Next",
                   "fontSize": 16,
                   "fontWeight": "medium"
@@ -1850,7 +1850,7 @@
                                   "id": "4Dvc1",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+6%",
+                                  "content": "320 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -2193,7 +2193,7 @@
                                   "id": "4MTLc",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+9%",
+                                  "content": "210 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -2464,7 +2464,7 @@
                           "type": "text",
                           "id": "lFO4y",
                           "fill": "#B7E9FF",
-                          "content": "Fetching the next slice...",
+                          "content": "Caching nearby GitHub pages",
                           "fontFamily": "Avenir Next",
                           "fontSize": 16,
                           "fontWeight": "medium"
@@ -2475,7 +2475,7 @@
                       "type": "text",
                       "id": "8lQcn",
                       "fill": "#8DABBC",
-                      "content": "Virtual list keeps the DOM light.",
+                      "content": "for the current viewport.",
                       "fontFamily": "Avenir Next",
                       "fontSize": 15,
                       "fontWeight": "medium"
@@ -2791,7 +2791,7 @@
                   "id": "dQQYg",
                   "name": "Footer Left",
                   "fill": "#97B1C2",
-                  "content": "Rendering 20 cards while the next page streams in.",
+                  "content": "Rendering 20 cards from rows 9 through 28.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 17,
                   "fontWeight": "medium"
@@ -2801,7 +2801,7 @@
                   "id": "MxOqh",
                   "name": "Footer Right",
                   "fill": "#B7E9FF",
-                  "content": "Loading the next slice...",
+                  "content": "Caching nearby GitHub pages for the current viewport.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 17,
                   "fontWeight": "medium"
@@ -3087,7 +3087,7 @@
                                   "id": "mrAtc",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+6%",
+                                  "content": "320 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -3430,7 +3430,7 @@
                                   "id": "B6pIJ",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+9%",
+                                  "content": "210 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -3773,7 +3773,7 @@
                                   "id": "DdqKK",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+12%",
+                                  "content": "460 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -4116,7 +4116,7 @@
                                   "id": "XZMOX",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+15%",
+                                  "content": "280 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -4460,7 +4460,7 @@
                                   "id": "BDZau",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+17%",
+                                  "content": "240 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -4804,7 +4804,7 @@
                                   "id": "Igxa2",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+20%",
+                                  "content": "190 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -5063,7 +5063,7 @@
                   "id": "t6zyB",
                   "name": "Footer Right",
                   "fill": "#97B1C2",
-                  "content": "Scroll deeper to fetch more rows.",
+                  "content": "Scroll deeper to fetch and cache more repo pages.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 17,
                   "fontWeight": "medium"
@@ -5389,8 +5389,8 @@
                           "id": "hX5pv",
                           "name": "Card Header",
                           "width": "fill_container",
-                          "layout": "vertical",
                           "gap": 12,
+                          "justifyContent": "space_between",
                           "children": [
                             {
                               "type": "frame",
@@ -5445,7 +5445,7 @@
                                   "id": "bLxkG",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+6%",
+                                  "content": "320 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -5733,8 +5733,8 @@
                           "id": "G2WsO",
                           "name": "Card Header",
                           "width": "fill_container",
-                          "layout": "vertical",
                           "gap": 12,
+                          "justifyContent": "space_between",
                           "children": [
                             {
                               "type": "frame",
@@ -5789,7 +5789,7 @@
                                   "id": "SvstQ",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+9%",
+                                  "content": "210 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -6077,8 +6077,8 @@
                           "id": "evo34",
                           "name": "Card Header",
                           "width": "fill_container",
-                          "layout": "vertical",
                           "gap": 12,
+                          "justifyContent": "space_between",
                           "children": [
                             {
                               "type": "frame",
@@ -6133,7 +6133,7 @@
                                   "id": "KbEUq",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+12%",
+                                  "content": "460 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -6421,8 +6421,8 @@
                           "id": "cVijI",
                           "name": "Card Header",
                           "width": "fill_container",
-                          "layout": "vertical",
                           "gap": 12,
+                          "justifyContent": "space_between",
                           "children": [
                             {
                               "type": "frame",
@@ -6477,7 +6477,7 @@
                                   "id": "54AOD",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+15%",
+                                  "content": "280 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 16,
                                   "fontWeight": "medium"
@@ -6736,7 +6736,7 @@
                   "id": "3x0Hh",
                   "name": "Footer Right",
                   "fill": "#97B1C2",
-                  "content": "Scroll deeper to fetch more rows.",
+                  "content": "Scroll deeper to fetch and cache more repo pages.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 16,
                   "fontWeight": "medium"
@@ -7024,7 +7024,7 @@
                                   "id": "EIwF6",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+6%",
+                                  "content": "320 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 13,
                                   "fontWeight": "medium"
@@ -7388,7 +7388,7 @@
                                   "id": "6n66W",
                                   "name": "Trend Text",
                                   "fill": "#A7EAD9",
-                                  "content": "+9%",
+                                  "content": "210 forks",
                                   "fontFamily": "Avenir Next",
                                   "fontSize": 13,
                                   "fontWeight": "medium"
@@ -7667,7 +7667,7 @@
                   "id": "XEAfn",
                   "name": "Footer Right",
                   "fill": "#97B1C2",
-                  "content": "Scroll deeper to fetch more rows.",
+                  "content": "Scroll deeper to fetch and cache more repo pages.",
                   "fontFamily": "Avenir Next",
                   "fontSize": 14,
                   "fontWeight": "medium"
