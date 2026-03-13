@@ -61,11 +61,14 @@ select {
 }
 
 code {
+  display: inline-flex;
+  max-width: 100%;
   border: 1px solid rgba(171, 208, 226, 0.16);
   border-radius: 999px;
   padding: 0.15rem 0.55rem;
   background: rgba(11, 30, 42, 0.78);
   color: #f5fcff;
+  overflow-wrap: anywhere;
 }
 
 #app {
@@ -267,6 +270,11 @@ h2 {
   border-color: rgba(95, 210, 184, 0.4);
 }
 
+.status-pill.error {
+  color: #ffc0ca;
+  border-color: rgba(255, 120, 152, 0.35);
+}
+
 .status-dot {
   width: 0.55rem;
   height: 0.55rem;
@@ -314,6 +322,49 @@ h2 {
   position: relative;
 }
 
+.feed-placeholder {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px dashed rgba(171, 208, 226, 0.14);
+  border-radius: 20px;
+  background: rgba(7, 24, 35, 0.62);
+}
+
+.feed-placeholder p {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.ghost-button {
+  border: 1px solid rgba(95, 210, 184, 0.26);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  background: rgba(95, 210, 184, 0.1);
+  color: #e6fbf5;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.ghost-button:hover {
+  border-color: rgba(95, 210, 184, 0.4);
+  background: rgba(95, 210, 184, 0.14);
+  transform: translateY(-1px);
+}
+
+.ghost-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .feed-card {
   position: absolute;
   top: 0;
@@ -331,6 +382,10 @@ h2 {
   will-change: transform;
 }
 
+.feed-card.loading {
+  border-color: rgba(171, 208, 226, 0.08);
+}
+
 .feed-card::before {
   content: '';
   position: absolute;
@@ -341,10 +396,119 @@ h2 {
   box-shadow: 0 0 26px var(--card-accent, var(--accent));
 }
 
+.feed-card.loading::before {
+  opacity: 0.55;
+}
+
+.skeleton-layout,
+.skeleton-copy,
+.skeleton-stack,
+.skeleton-footer {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-layout {
+  height: 100%;
+  gap: 16px;
+}
+
+.skeleton-header,
+.skeleton-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skeleton-stack,
+.skeleton-copy,
+.skeleton-footer {
+  gap: 10px;
+}
+
+.skeleton-bar,
+.skeleton-pill {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.05)
+    );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton-bar {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skeleton-bar.owner {
+  width: 96px;
+}
+
+.skeleton-bar.title {
+  width: 180px;
+  height: 22px;
+  border-radius: 12px;
+}
+
+.skeleton-bar.summary {
+  width: 74%;
+}
+
+.skeleton-bar.summary.short {
+  width: 58%;
+}
+
+.skeleton-pill {
+  display: inline-flex;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.skeleton-pill.badge {
+  width: 92px;
+}
+
+.skeleton-pill.small {
+  width: 72px;
+}
+
+.skeleton-pill.medium {
+  width: 98px;
+}
+
+.skeleton-pill.wide {
+  width: 138px;
+}
+
 .repo-name {
   font-size: 1.18rem;
   line-height: 1.05;
   color: #f6fcff;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.repo-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.repo-link:hover {
+  color: #f7fdff;
+}
+
+.repo-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 10px;
 }
 
 .trend-pill,
@@ -414,6 +578,13 @@ h2 {
   font-size: 0.92rem;
 }
 
+.feed-footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
 .feed-viewport.compact .card-footer,
 .feed-viewport.mobile .card-footer {
   flex-direction: column;
@@ -458,6 +629,16 @@ h2 {
   }
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 @media (max-width: 1080px) {
   .app-shell {
     padding: 24px;
@@ -494,6 +675,10 @@ h2 {
   .feed-footer,
   .card-footer {
     flex-direction: column;
+  }
+
+  .feed-footer-actions {
+    align-items: flex-start;
   }
 
   .feed-viewport {
