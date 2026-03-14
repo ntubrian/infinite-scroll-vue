@@ -699,14 +699,18 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="app-shell">
-    <section class="feed-panel">
+    <section class="feed-panel" data-cy="feed-panel">
       <header class="feed-header">
         <div>
           <p class="panel-kicker">Repository activity</p>
           <h2>Virtualized stream</h2>
         </div>
 
-        <div class="status-pill" :class="{ busy: isLoading, error: !!errorMessage }">
+        <div
+          class="status-pill"
+          :class="{ busy: isLoading, error: !!errorMessage }"
+          data-cy="status-pill"
+        >
           <span class="status-dot"></span>
           {{ statusLabel }}
         </div>
@@ -720,12 +724,13 @@ onBeforeUnmount(() => {
         tabindex="0"
         aria-label="Virtualized repository activity stream"
         :aria-busy="isLoading"
+        data-cy="feed-viewport"
         :style="{
           '--card-height': `${cardHeight}px`,
         }"
         @scroll="handleScroll"
       >
-        <div v-if="showFeedPlaceholder" class="feed-placeholder">
+        <div v-if="showFeedPlaceholder" class="feed-placeholder" data-cy="feed-placeholder">
           <p class="panel-kicker">GitHub sync</p>
           <h3>{{ placeholderTitle }}</h3>
           <p>{{ placeholderMessage }}</p>
@@ -734,6 +739,7 @@ onBeforeUnmount(() => {
             v-if="hasConfiguredUsername && errorMessage"
             class="ghost-button"
             type="button"
+            data-cy="retry-sync"
             @click="retrySync"
           >
             Retry GitHub sync
@@ -752,6 +758,7 @@ onBeforeUnmount(() => {
             }"
             :aria-posinset="row.position"
             :aria-setsize="totalRows"
+            data-cy="feed-card"
           >
             <template v-if="row.item">
               <header class="card-head">
@@ -763,6 +770,7 @@ onBeforeUnmount(() => {
                       :href="row.item.url"
                       target="_blank"
                       rel="noreferrer"
+                      data-cy="repo-link"
                     >
                       {{ row.item.name }}
                     </a>
@@ -826,7 +834,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <footer class="feed-footer">
+      <footer class="feed-footer" data-cy="feed-footer">
         <span>
           Rendering {{ renderedItems }} cards from rows
           {{ renderRangeStart }} through {{ visibleEnd }}.
@@ -837,6 +845,7 @@ onBeforeUnmount(() => {
             v-if="errorMessage && hasConfiguredUsername"
             class="ghost-button"
             type="button"
+            data-cy="retry-sync"
             @click="retrySync"
           >
             Retry GitHub sync
